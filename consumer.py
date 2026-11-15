@@ -1,26 +1,24 @@
 from time import sleep
+import sqlite3
 
+con = sqlite3.connect("baza.db")
+cur = con.cursor()
 while True:
     znaleziony_indeks = None
-    with open("plik.txt", "r", encoding="utf-8") as plik:
-        linie = plik.readlines()
-
-    for i, linia in enumerate(linie):
-        if linia.startswith("pending"):
-            znaleziony_indeks = i
-            break
-
-    if znaleziony_indeks is not None:
-        linie[znaleziony_indeks] = "in_progress\n"
-        with open("plik.txt", "w", encoding="utf-8") as plik:
-            plik.writelines(linie)
+    cur.execute("SELECT id FROM tasks WHERE status = 'pending' limit 1")
+    rows = cur.fetchall()
+    if rows:
+        znaleziony_indeks = rows[0][0]
+        print(znaleziony_indeks)
+        cur.execute(
+            "UPDATE tasks SET status = 'in_progress' WHERE id = ?", (znaleziony_indeks,)
+        )
+        con.commit()
         sleep(30)
-
-        with open("plik.txt", "r", encoding="utf-8") as plik:
-            linie = plik.readlines()
-        linie[znaleziony_indeks] = "done\n"
-        with open("plik.txt", "w", encoding="utf-8") as plik:
-            plik.writelines(linie)
-
+        cur.execute(
+            "UPDATE tasks SET status = 'done' WHERE id = ?", (znaleziony_indeks,)
+        )
+        con.commit()
     else:
         sleep(5)
+        print("brak zadan")
