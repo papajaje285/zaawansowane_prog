@@ -1,3 +1,4 @@
-f = open("plik.txt", "a")
-f.write("pending\n")
+f = open("plik.txt", "w")
+for i in range(100):
+    f.write("pending\n")
 f.close()
