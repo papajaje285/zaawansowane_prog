@@ -1,11 +1,28 @@
-import sqlite3
+import json
+import pika
 
-con = sqlite3.connect("baza.db")
-cur = con.cursor()
-cur.execute("CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, status TEXT)")
+connection = pika.BlockingConnection(
+    pika.ConnectionParameters(host="127.0.0.1", port=5672)
+)
+channel = connection.channel()
 
-for i in range(100):
-    cur.execute("INSERT INTO tasks (status) VALUES (?)", ("pending",))
+QUEUE_NAME = "tasks"
 
-con.commit()
-con.close()
+channel.queue_declare(queue=QUEUE_NAME, durable=True)
+
+for i in range(0, 100):
+    payload = {
+        "task_id": i,
+        "status": "pending",
+    }
+
+    channel.basic_publish(
+        exchange="",
+        routing_key=QUEUE_NAME,
+        body=json.dumps(payload),
+        properties=pika.BasicProperties(
+            delivery_mode=2,  # 2 = wiadomość trwała (zapisywana na dysk)
+            content_type="application/json",
+        ),
+    )
+connection.close()
