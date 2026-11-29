@@ -21,7 +21,7 @@ for i in range(0, 100):
         routing_key=QUEUE_NAME,
         body=json.dumps(payload),
         properties=pika.BasicProperties(
-            delivery_mode=2,  # 2 = wiadomość trwała (zapisywana na dysk)
+            delivery_mode=2,
             content_type="application/json",
         ),
     )
