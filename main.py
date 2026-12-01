@@ -12,33 +12,31 @@ app = FastAPI()
 
 
 class Movies(Base):
-    
+
     __tablename__ = "Movies"
- 
+
     movieId = Column(Integer, primary_key=True)
-    title = Column(String) 
+    title = Column(String)
     genres = Column(String)
 
- 
-    
     def __init__(self, movieId, title, genres):
         self.movieId = movieId
         self.title = title
         self.genres = genres
 
+
 class Links(Base):
     __tablename__ = "Links"
- 
+
     movieId = Column(Integer, primary_key=True)
-    imdbId = Column(String) 
+    imdbId = Column(String)
     tmdbId = Column(String)
 
- 
-    
     def __init__(self, movieId, imdbId, tmdbId):
         self.movieId = movieId
         self.imdbId = imdbId
         self.tmdbId = tmdbId
+
 
 class Ratings(Base):
     __tablename__ = "Ratings"
@@ -46,16 +44,15 @@ class Ratings(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     userId = Column(Integer)
     movieId = Column(Integer)
-    rating = Column(Float) 
+    rating = Column(Float)
     timestamp = Column(Integer)
 
- 
-    
     def __init__(self, userId, movieId, rating, timestamp):
         self.userId = userId
         self.movieId = movieId
         self.rating = rating
         self.timestamp = timestamp
+
 
 class Tags(Base):
     __tablename__ = "Tags"
@@ -63,11 +60,9 @@ class Tags(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     userId = Column(Integer)
     movieId = Column(Integer)
-    tag = Column(String) 
+    tag = Column(String)
     timestamp = Column(Integer)
 
- 
-    
     def __init__(self, userId, movieId, tag, timestamp):
         self.userId = userId
         self.movieId = movieId
