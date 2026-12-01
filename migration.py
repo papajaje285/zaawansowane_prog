@@ -3,39 +3,37 @@ from sqlalchemy import Column, Date, Integer, String
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import Session
 from sqlalchemy import Float
- 
-engine = create_engine('sqlite:///./baza.db', echo=True)
+
+engine = create_engine("sqlite:///./baza.db", echo=True)
 Base = declarative_base()
- 
+
 
 class Movies(Base):
-    
+
     __tablename__ = "Movies"
- 
+
     movieId = Column(Integer, primary_key=True)
-    title = Column(String) 
+    title = Column(String)
     genres = Column(String)
 
- 
-    
     def __init__(self, movieId, title, genres):
         self.movieId = movieId
         self.title = title
         self.genres = genres
 
+
 class Links(Base):
     __tablename__ = "Links"
- 
+
     movieId = Column(Integer, primary_key=True)
-    imdbId = Column(String) 
+    imdbId = Column(String)
     tmdbId = Column(String)
 
- 
-    
     def __init__(self, movieId, imdbId, tmdbId):
         self.movieId = movieId
         self.imdbId = imdbId
         self.tmdbId = tmdbId
+
 
 class Ratings(Base):
     __tablename__ = "Ratings"
@@ -43,16 +41,15 @@ class Ratings(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     userId = Column(Integer)
     movieId = Column(Integer)
-    rating = Column(Float) 
+    rating = Column(Float)
     timestamp = Column(Integer)
 
- 
-    
     def __init__(self, userId, movieId, rating, timestamp):
         self.userId = userId
         self.movieId = movieId
         self.rating = rating
         self.timestamp = timestamp
+
 
 class Tags(Base):
     __tablename__ = "Tags"
@@ -60,21 +57,20 @@ class Tags(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     userId = Column(Integer)
     movieId = Column(Integer)
-    tag = Column(String) 
+    tag = Column(String)
     timestamp = Column(Integer)
 
- 
-    
     def __init__(self, userId, movieId, tag, timestamp):
         self.userId = userId
         self.movieId = movieId
         self.tag = tag
         self.timestamp = timestamp
 
+
 # this ultimately creates the database (if it does not exist)
 Base.metadata.create_all(engine)
 
-f= open("./database/movies.csv", "r")
+f = open("./database/movies.csv", "r")
 movies = f.readlines()
 f.close()
 
@@ -87,7 +83,7 @@ for i in movies[1:]:
     movie = Movies(int(movieId), title, genres)
     movies_list.append(movie)
 
-f= open("./database/links.csv", "r")
+f = open("./database/links.csv", "r")
 links = f.readlines()
 f.close()
 
@@ -100,7 +96,7 @@ for i in links[1:]:
     link = Links(int(movieId), imdbId, tmdbId)
     links_list.append(link)
 
-f= open("./database/ratings.csv", "r")
+f = open("./database/ratings.csv", "r")
 ratings = f.readlines()
 f.close()
 
@@ -114,7 +110,7 @@ for i in ratings[1:]:
     rating_obj = Ratings(int(userId), int(movieId), float(rating), int(timestamp))
     ratings_list.append(rating_obj)
 
-f= open("./database/tags.csv", "r")
+f = open("./database/tags.csv", "r")
 tags = f.readlines()
 f.close()
 
@@ -130,8 +126,8 @@ for i in tags[1:]:
     tags_list.append(tag_obj)
 
 with Session(engine) as session:
-     session.add_all(movies_list)
-     session.add_all(links_list)
-     session.add_all(ratings_list)
-     session.add_all(tags_list)
-     session.commit()
+    session.add_all(movies_list)
+    session.add_all(links_list)
+    session.add_all(ratings_list)
+    session.add_all(tags_list)
+    session.commit()

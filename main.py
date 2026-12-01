@@ -1,100 +1,86 @@
 from fastapi import FastAPI
+from sqlalchemy import create_engine, ForeignKey
+from sqlalchemy import Column, Date, Integer, String, Float, select
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import Session
+
+Base = declarative_base()
+engine = create_engine("sqlite:///./baza.db", echo=True)
+session = Session(engine)
 
 app = FastAPI()
 
 
-class Movie:
-    def __init__(self, movieId: int, title: str, genres: str):
+class Movies(Base):
+    
+    __tablename__ = "Movies"
+ 
+    movieId = Column(Integer, primary_key=True)
+    title = Column(String) 
+    genres = Column(String)
+
+ 
+    
+    def __init__(self, movieId, title, genres):
         self.movieId = movieId
         self.title = title
         self.genres = genres
 
+class Links(Base):
+    __tablename__ = "Links"
+ 
+    movieId = Column(Integer, primary_key=True)
+    imdbId = Column(String) 
+    tmdbId = Column(String)
 
-class Links:
-    def __init__(self, movieId: int, imdbId: str, tmdbId: str):
+ 
+    
+    def __init__(self, movieId, imdbId, tmdbId):
         self.movieId = movieId
         self.imdbId = imdbId
         self.tmdbId = tmdbId
 
+class Ratings(Base):
+    __tablename__ = "Ratings"
 
-class Ratings:
-    def __init__(self, userId: int, movieId: int, rating: float, timestamp: int):
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    userId = Column(Integer)
+    movieId = Column(Integer)
+    rating = Column(Float) 
+    timestamp = Column(Integer)
+
+ 
+    
+    def __init__(self, userId, movieId, rating, timestamp):
         self.userId = userId
         self.movieId = movieId
         self.rating = rating
         self.timestamp = timestamp
 
+class Tags(Base):
+    __tablename__ = "Tags"
 
-class Tags:
-    def __init__(self, userId: int, movieId: int, tag: str, timestamp: int):
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    userId = Column(Integer)
+    movieId = Column(Integer)
+    tag = Column(String) 
+    timestamp = Column(Integer)
+
+ 
+    
+    def __init__(self, userId, movieId, tag, timestamp):
         self.userId = userId
         self.movieId = movieId
         self.tag = tag
         self.timestamp = timestamp
 
 
-movies_list = []
-links_list = []
-ratings_list = []
-tags_list = []
+movies_list = session.execute(select(Movies)).scalars()
+links_list = session.execute(select(Links)).scalars()
+ratings_list = session.execute(select(Ratings)).scalars()
+tags_list = session.execute(select(Tags)).scalars()
 
-f = open("./database/movies.csv", "r")
-movies = f.readlines()
-f.close()
-for i in movies[1:]:
-    dane = i.strip().split(",")
-    movieId = dane[0]
-    title = ",".join(dane[1:-1])
-    genres = dane[-1]
-    movie = Movie(int(movieId), title, genres)
-    movies_list.append(movie)
-
-f = open("./database/links.csv", "r")
-links = f.readlines()
-f.close()
-for i in links[1:]:
-    dane = i.strip().split(",")
-    movieId = dane[0]
-    imdbId = dane[1]
-    tmdbId = dane[2]
-    link = Links(int(movieId), imdbId, tmdbId)
-    links_list.append(link)
-
-f = open("./database/ratings.csv", "r")
-ratings = f.readlines()
-f.close()
-for i in ratings[1:]:
-    dane = i.strip().split(",")
-    userId = dane[0]
-    movieId = dane[1]
-    rating = dane[2]
-    timestamp = dane[3]
-    rating = Ratings(int(userId), int(movieId), float(rating), int(timestamp))
-    ratings_list.append(rating)
-
-f = open("./database/tags.csv", "r")
-tags = f.readlines()
-f.close()
-for i in tags[1:]:
-    dane = i.strip().split(",")
-    userId = dane[0]
-    movieId = dane[1]
-    tag = dane[2:-1]
-    timestamp = dane[-1]
-    tag = Tags(int(userId), int(movieId), ", ".join(tag), int(timestamp))
-    tags_list.append(tag)
-
-f = open("./database/tags.csv", "r")
-tags = f.readlines()
-f.close()
-for i in tags[1:]:
-    dane = i.strip().split(",")
-    userId = dane[0]
-    movieId = dane[1]
-    tag = dane[2]
-    timestamp = dane[3]
-    tag = Tags(int(userId), int(movieId), tag, int(timestamp))
-    tags_list.append(tag)
+print(movies_list)
 
 
 @app.get("/")
