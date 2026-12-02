@@ -1,0 +1,9 @@
+services:
+  rabbitmq:
+    image: docker.io/library/rabbitmq:3-management
+    container_name: some-rabbit
+    hostname: my-rabbit
+    ports:
+      - "8080:15672" # Panel webowy (http://localhost:8080)
+      - "8081:5672"  # Port AMQP dla Pythona
+    restart: unless-stopped
