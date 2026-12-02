@@ -40,15 +40,11 @@ def process_and_save_image(task_id: str, url: str) -> str:
         image = cv2.resize(image, (0, 0), fx=scale, fy=scale)
 
     boxes, _ = hog.detectMultiScale(image, winStride=(4, 4), padding=(8, 8), scale=1.05)
-
-    # Rysowanie ramek na zdjęciu ("Analyzed image" ze schematu)
     for x, y, w, h in boxes:
         cv2.rectangle(image, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
     people_count = len(boxes)
     ext = get_extension_from_url(url)
-
-    # Format nazwy pliku zgodny ze schematem: {id}-{number-of-people}.{image-extension}
     filename = f"{task_id}-{people_count}.{ext}"
     output_path = os.path.join(OUTPUT_DIR, filename)
 

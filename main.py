@@ -37,7 +37,6 @@ def check_status(
     id: str = Query(..., description="ID zadania"),
     download: bool = Query(False, description="Ustaw true, aby pobrać gotowy plik"),
 ):
-    # Szukamy w folderze pliku pasującego do wzorca: {id}-{number-of-people}.{ext}
     matching_files = glob.glob(os.path.join(OUTPUT_DIR, f"{id}-*.*"))
 
     if not matching_files:
@@ -46,7 +45,6 @@ def check_status(
     filepath = matching_files[0]
     filename = os.path.basename(filepath)
 
-    # Wyciągnięcie liczby osób z nazwy pliku: "{id}-{number-of-people}.{ext}"
     name_without_ext = os.path.splitext(filename)[0]
     people_count = int(name_without_ext.rsplit("-", 1)[1])
 
