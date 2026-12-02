@@ -6,7 +6,6 @@ from sqlalchemy.pool import StaticPool
 
 from main import Base, Links, Movies, Ratings, Tags, app, get_db
 
-# Baza SQLite w pamięci na potrzeby testów integracyjnych
 TEST_DATABASE_URL = "sqlite://"
 
 engine = create_engine(
@@ -67,9 +66,6 @@ def seed_data_fixture(db_session):
     db_session.commit()
 
 
-# ==========================================
-# TESTY: MOVIES
-# ==========================================
 def test_get_movies_list(client, seed_data):
     response = client.get("/movies")
     assert response.status_code == 200
@@ -131,9 +127,6 @@ def test_delete_movie(client, seed_data):
     assert client.delete("/movies/1").status_code == 404
 
 
-# ==========================================
-# TESTY: LINKS
-# ==========================================
 def test_get_links_list(client, seed_data):
     response = client.get("/links")
     assert response.status_code == 200
@@ -175,9 +168,6 @@ def test_delete_link(client, seed_data):
     assert len(client.get("/links").json()) == 1
 
 
-# ==========================================
-# TESTY: RATINGS
-# ==========================================
 def test_get_ratings_list(client, seed_data):
     response = client.get("/ratings")
     assert response.status_code == 200
@@ -220,9 +210,6 @@ def test_delete_rating(client, seed_data):
     assert len(client.get("/ratings").json()) == 1
 
 
-# ==========================================
-# TESTY: TAGS
-# ==========================================
 def test_get_tags_list(client, seed_data):
     response = client.get("/tags")
     assert response.status_code == 200
