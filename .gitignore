@@ -4,3 +4,4 @@ __pycache__
 .python-version
 src/
 wyniki.db
+analyzed_images/
