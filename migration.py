@@ -12,7 +12,7 @@ class Movies(Base):
 
     __tablename__ = "Movies"
 
-    movieId = Column(Integer, primary_key=True)
+    movieId = Column(Integer, primary_key=True, autoincrement=True)
     title = Column(String)
     genres = Column(String)
 
