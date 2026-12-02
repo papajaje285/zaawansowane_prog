@@ -1,0 +1,6 @@
+.python-version
+__pycache__/
+src/
+wyniki.db
+__pycache__/
+.venv
