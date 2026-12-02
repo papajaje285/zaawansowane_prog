@@ -39,9 +39,7 @@ def process_and_save_image(task_id: str, url: str) -> str:
         scale = max_width / image.shape[1]
         image = cv2.resize(image, (0, 0), fx=scale, fy=scale)
 
-    boxes, _ = hog.detectMultiScale(
-        image, winStride=(4, 4), padding=(8, 8), scale=1.05
-    )
+    boxes, _ = hog.detectMultiScale(image, winStride=(4, 4), padding=(8, 8), scale=1.05)
 
     # Rysowanie ramek na zdjęciu ("Analyzed image" ze schematu)
     for x, y, w, h in boxes:
